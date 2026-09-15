@@ -25,34 +25,61 @@
         .nav-links {
             display: flex;
             gap: 12px;
-            margin-bottom: 20px;
+            margin-bottom: 25px;
             flex-wrap: wrap;
+            align-items: center;
         }
-        .nav-link-btn {
+        .nav-btn {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
-            padding: 6px 14px;
+            gap: 8px;
+            padding: 8px 16px;
             border-radius: 8px;
             font-size: 0.9rem;
             font-weight: 600;
             text-decoration: none;
-            transition: all 0.2s ease;
+            transition: all 0.25s ease;
         }
-        .nav-link-btn.active {
-            background: rgba(0, 229, 255, 0.15);
-            color: #00E5FF;
-            border: 1px solid rgba(0, 229, 255, 0.4);
+        /* Botão Apagado (Página Atual - visual sutil e discreto) */
+        .nav-btn.dimmed {
+            background: rgba(255, 255, 255, 0.04);
+            color: #888888;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            cursor: default;
+            user-select: none;
         }
-        .nav-link-btn.secondary {
-            background: rgba(176, 38, 255, 0.12);
-            color: #D600FF;
-            border: 1px solid rgba(176, 38, 255, 0.35);
+        .nav-btn.dimmed .dot-indicator {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background-color: #555555;
+            display: inline-block;
         }
-        .nav-link-btn.secondary:hover {
-            background: rgba(176, 38, 255, 0.25);
-            color: #FFFFFF;
-            text-decoration: none;
+        .nav-btn.dimmed .current-tag {
+            font-size: 0.72rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            background: rgba(255, 255, 255, 0.08);
+            color: #9E9E9E;
+            padding: 2px 7px;
+            border-radius: 4px;
+            margin-left: 4px;
+        }
+        /* Botão Aceso (Link ativo chamativo em Neon Roxo/Magenta para Termos de Uso) */
+        .nav-btn.neon-glow-magenta {
+            background: linear-gradient(135deg, rgba(214, 0, 255, 0.22) 0%, rgba(176, 38, 255, 0.12) 100%);
+            color: #FFFFFF !important;
+            border: 1px solid #D600FF;
+            box-shadow: 0 0 14px rgba(214, 0, 255, 0.4), inset 0 0 8px rgba(214, 0, 255, 0.2);
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .nav-btn.neon-glow-magenta:hover {
+            background: linear-gradient(135deg, rgba(214, 0, 255, 0.38) 0%, rgba(176, 38, 255, 0.25) 100%);
+            box-shadow: 0 0 24px rgba(214, 0, 255, 0.75), inset 0 0 12px rgba(214, 0, 255, 0.35);
+            transform: translateY(-2px);
+            text-decoration: none !important;
+            color: #FFFFFF !important;
         }
         h1 {
             color: #00E5FF;
@@ -157,8 +184,12 @@
 <body>
 
     <nav class="nav-links">
-        <span class="nav-link-btn active">🛡️ Política de Privacidade</span>
-        <a class="nav-link-btn secondary" href="https://rafaelblack92-design.github.io/termos_CineBlend/">📜 Termos de Uso</a>
+        <span class="nav-btn dimmed" title="Você está nesta página">
+            <span class="dot-indicator"></span> 🛡️ Política de Privacidade <span class="current-tag">Atual</span>
+        </span>
+        <a class="nav-btn neon-glow-magenta" href="https://rafaelblack92-design.github.io/termos_CineBlend/" title="Acessar Termos de Uso">
+            📜 Termos de Uso →
+        </a>
     </nav>
 
     <header>
@@ -282,8 +313,8 @@
 
     <div class="footer">
         <p>
-            <a href="#">Política de Privacidade</a> • 
-            <a href="https://rafaelblack92-design.github.io/termos_CineBlend/">Termos de Uso</a>
+            <span style="color: #777;">🛡️ Política de Privacidade (Atual)</span> • 
+            <a href="https://rafaelblack92-design.github.io/termos_CineBlend/" style="color: #D600FF; font-weight: 600;">📜 Termos de Uso →</a>
         </p>
         <p>CineBlend © 2026 — Todos os direitos reservados.</p>
     </div>
